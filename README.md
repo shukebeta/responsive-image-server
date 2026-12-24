@@ -107,7 +107,9 @@ http://localhost:3333/h300/example.jpg
 
 - **Caching Server (port 80)**:
     - Acts as a proxy and caches responses from the resizing server.
-    - Sets cache control headers for one year (`expires 1y`).
+    - Keeps responses in nginx's proxy cache for 48 hours.
+    - Keeps browser copies for one year and shared-cache copies fresh for 7 days.
+    - A deleted image can remain in a shared cache for up to 7 days after it was last fetched from this server.
 
 ### Docker Configuration (`Dockerfile`)
 
